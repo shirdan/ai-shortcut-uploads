@@ -6,6 +6,7 @@ import { claudeAgent } from "./claude";
 import { copilotAgent } from "./copilot";
 import { grokAgent } from "./grok";
 import { codexAgent } from "./codex";
+import { githubCopilotCliAgent } from "./github-copilot-cli";
 
 // ------------------------------------------------------------
 // PROVIDER REGISTRY
@@ -23,7 +24,9 @@ const providerRegistry: Record<string, AgentAdapter> = {
 
     grok: grokAgent,
 	
-	codex: codexAgent
+	codex: codexAgent,
+	
+	githubCopilotCli: githubCopilotCliAgent
 
 };
 
@@ -49,7 +52,7 @@ const agentMapping: Record<string, string> = {
 
     a6: "codex",
     a7: "claude-code",
-    a8: "github-copilot",
+    a8: "githubCopilotCli",
     a9: "cursor",
     a10: "windsurf"
 
