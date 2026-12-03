@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from "react";
+import { useState, useEffect, type KeyboardEvent } from "react";
 import "./App.css";
 import { parseCommand } from "./commandParser";
 
@@ -168,15 +168,73 @@ function App() {
     const [runningAgents, setRunningAgents] = useState<string[]>([]);
 
     const [isRunning, setIsRunning] = useState(false);
+	
+	const [cliHealth, setCliHealth] = useState({
+    a6: false,
+    a8: false
+	});
+
+	useEffect(() => {
+		let active = true;
+
+		const checkAgentHealth = async () => {
+			try {
+				const response = await fetch(
+					"http://localhost:3001/api/agent-health",
+					{ cache: "no-store" }
+				);
+
+				if (!response.ok) {
+					throw new Error("Health endpoint unavailable");
+				}
+
+				const health = await response.json();
+
+				if (active) {
+					setCliHealth({
+						a6: health.a6?.online === true,
+						a8: health.a8?.online === true
+					});
+				}
+			} catch {
+				if (active) {
+					setCliHealth({
+						a6: false,
+						a8: false
+					});
+				}
+			}
+		};
+
+		checkAgentHealth();
+
+		const interval = window.setInterval(checkAgentHealth, 3000);
+
+		return () => {
+			active = false;
+			window.clearInterval(interval);
+		};
+	}, []);
 
     // --------------------------------------------------------
     // AGENT LOOKUP
     // --------------------------------------------------------
 
-    function getAgent(id: string): Agent | undefined {
-        return agents.find((agent) => agent.id === id);
-    }
+	function getAgent(id: string) {
+		const agent = agents.find((agent) => agent.id === id);
 
+		if (!agent) return undefined;
+
+		if (id === "a6") {
+			return { ...agent, online: cliHealth.a6 };
+		}
+
+		if (id === "a8") {
+			return { ...agent, online: cliHealth.a8 };
+		}
+
+		return agent;
+	}
     // --------------------------------------------------------
     // AGENT SELECTION
     // --------------------------------------------------------
