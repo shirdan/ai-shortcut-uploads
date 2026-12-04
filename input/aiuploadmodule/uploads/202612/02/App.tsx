@@ -171,7 +171,8 @@ function App() {
 	
 	const [cliHealth, setCliHealth] = useState({
     a6: false,
-    a8: false
+    a8: false,
+	a9: false
 	});
 
 	useEffect(() => {
@@ -193,14 +194,16 @@ function App() {
 				if (active) {
 					setCliHealth({
 						a6: health.a6?.online === true,
-						a8: health.a8?.online === true
+						a8: health.a8?.online === true,
+						a9: health.a9?.online === true
 					});
 				}
 			} catch {
 				if (active) {
 					setCliHealth({
 						a6: false,
-						a8: false
+						a8: false,
+						a9: false
 					});
 				}
 			}
@@ -231,6 +234,10 @@ function App() {
 
 		if (id === "a8") {
 			return { ...agent, online: cliHealth.a8 };
+		}
+		
+		if (id === "a9") {
+			return { ...agent, online: cliHealth.a9 };
 		}
 
 		return agent;
