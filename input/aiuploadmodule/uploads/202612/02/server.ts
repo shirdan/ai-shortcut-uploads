@@ -17,6 +17,11 @@ import {
     getRecentConversations
 } from "./historyManager";
 
+import {
+    checkCliHealth,
+    getCliHealth
+} from "./agents/cli-health";
+
 import { exec } from "child_process";
 import path from "path";
 
@@ -72,6 +77,24 @@ const server = http.createServer(
             return;
         }
 
+
+		// ----------------------------------------------------
+		// GET /api/agent-health
+		// ----------------------------------------------------
+
+		if (
+			req.method === "GET" &&
+			req.url === "/api/agent-health"
+		) {
+			res.writeHead(200, {
+				...CORS_HEADERS,
+				"Content-Type": "application/json",
+				"Cache-Control": "no-store"
+			});
+
+			res.end(JSON.stringify(getCliHealth()));
+			return;
+		}
 
         // ----------------------------------------------------
         // GET /api/agents
@@ -760,6 +783,10 @@ server.listen(
         console.log(
             `History API: http://localhost:${PORT}/api/conversations`
         );
+		
+		console.log("Running CLI startup health checks...");
+
+		void checkCliHealth();
 
         console.log("");
 
