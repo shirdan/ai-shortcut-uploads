@@ -10,6 +10,7 @@ import { a4Input } from "../agents/inputs/a4";
 import { a5Input } from "../agents/inputs/a5";
 import { a6Input } from "../agents/inputs/a6";
 import { a8Input } from "../agents/inputs/a8";
+import { a9Input } from "../agents/inputs/a9";
 
 // ------------------------------------------------------------
 // REGISTER INDEPENDENT AGENT INPUT MODULES
@@ -23,7 +24,8 @@ const agentInputs: Record<string, AgentInput> = {
 	a4: a4Input,
 	a5: a5Input,
 	a6: a6Input,
-	a8: a8Input
+	a8: a8Input,
+	a9: a9Input
 
 };
 
