@@ -7,6 +7,7 @@ import { copilotAgent } from "./copilot";
 import { grokAgent } from "./grok";
 import { codexAgent } from "./codex";
 import { githubCopilotCliAgent } from "./github-copilot-cli";
+import { cursorAgent } from "./cursor";
 
 // ------------------------------------------------------------
 // PROVIDER REGISTRY
@@ -26,7 +27,9 @@ const providerRegistry: Record<string, AgentAdapter> = {
 	
 	codex: codexAgent,
 	
-	githubCopilotCli: githubCopilotCliAgent
+	githubCopilotCli: githubCopilotCliAgent,
+	
+	cursor: cursorAgent
 
 };
 
