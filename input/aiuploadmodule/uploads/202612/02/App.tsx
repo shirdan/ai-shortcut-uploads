@@ -114,7 +114,14 @@ const agents: Agent[] = [
         model: "windsurf",
         group: "g2",
         online: false
-    }
+    },
+	{
+		id: "a11",
+		name: "Devin CLI",
+		model: "devin-cli",
+		group: "g2",
+		online: false
+	}
 ];
 
 // ============================================================
@@ -130,7 +137,7 @@ const groups: AgentGroup[] = [
     {
         id: "g2",
         name: "CODING",
-        agents: ["a6", "a7", "a8", "a9", "a10"]
+        agents: ["a6", "a7", "a8", "a9", "a10","a11"]
     }
 ];
 
@@ -172,7 +179,8 @@ function App() {
 	const [cliHealth, setCliHealth] = useState({
     a6: false,
     a8: false,
-	a9: false
+	a9: false,
+	a11: false
 	});
 
 	useEffect(() => {
@@ -195,7 +203,8 @@ function App() {
 					setCliHealth({
 						a6: health.a6?.online === true,
 						a8: health.a8?.online === true,
-						a9: health.a9?.online === true
+						a9: health.a9?.online === true,
+						a11: health.a11?.online === true
 					});
 				}
 			} catch {
@@ -203,7 +212,8 @@ function App() {
 					setCliHealth({
 						a6: false,
 						a8: false,
-						a9: false
+						a9: false,
+						a11: false
 					});
 				}
 			}
@@ -238,6 +248,10 @@ function App() {
 		
 		if (id === "a9") {
 			return { ...agent, online: cliHealth.a9 };
+		}
+		
+		if (id === "a11") {
+			return { ...agent, online: cliHealth.a11 };
 		}
 
 		return agent;
