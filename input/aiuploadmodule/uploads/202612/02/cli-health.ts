@@ -11,6 +11,7 @@ type HealthResults = {
     a6: HealthStatus;
     a8: HealthStatus;
     a9: HealthStatus;
+	a11: HealthStatus;
 };
 
 let health: HealthResults = {
@@ -28,6 +29,11 @@ let health: HealthResults = {
         online: false,
         status: "checking",
         message: "Checking Cursor..."
+    },
+	 a11: {
+        online: false,
+        status: "checking",
+        message: "Checking Devin..."
     }
 };
 
@@ -181,6 +187,7 @@ export function getCliHealth(): HealthResults {
     return {
         a6: { ...health.a6 },
         a8: { ...health.a8 },
-        a9: { ...health.a9 }
+        a9: { ...health.a9 },
+		a11: { ...health.a11 }
     };
 }
