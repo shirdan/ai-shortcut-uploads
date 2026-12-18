@@ -1,0 +1,367 @@
+solana.js:3 Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: "script-src 'sha256-LgCGb6zRdmniK+vOZIu10D/3s7atcvr/3NkZIVNTfwk=' 'strict-dynamic' https: 'wasm-unsafe-eval' 'sha256-AJCwT9MmMtQPPnm3scs5Ul1VYGCzYFzNdeInvz1hpng=' 'sha256-wL8nwhprgw1nSjQmgI2UzPsQbg8egNZp8HdOW2vmpzM=' 'sha256-yZ0TUj6pwcAria38ZoSM/4ZkF1bjNrLH/QQGaAu8xS0='".
+ The policy is report-only, so the violation has been logged but no further action has been taken.
+solana.js:3 Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: "script-src 'self' https://pplx-next-static-public.perplexity.ai https://r2cdn.perplexity.ai/js/count/0.1.0/loader.min.js https://www.dubcdn.com/analytics/script.js https://accounts.google.com/gsi/client https://apis.google.com/js/api.js https://apis.google.com/_/scs/abc-static/_/js/ https://www.youtube.com/iframe_api https://www.youtube.com/s/player/ https://js.stripe.com https://*.js.stripe.com https://www.dropbox.com/static/api/2/dropins.js https://cdn01.boxcdn.net/platform/elements/ https://ah-cdn.merge.dev https://decagon.ai https://cdn.usecanopy.com 'unsafe-inline' 'wasm-unsafe-eval'".
+ The policy is report-only, so the violation has been logged but no further action has been taken.
+phantom.js:3 Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: "script-src 'sha256-LgCGb6zRdmniK+vOZIu10D/3s7atcvr/3NkZIVNTfwk=' 'strict-dynamic' https: 'wasm-unsafe-eval' 'sha256-AJCwT9MmMtQPPnm3scs5Ul1VYGCzYFzNdeInvz1hpng=' 'sha256-wL8nwhprgw1nSjQmgI2UzPsQbg8egNZp8HdOW2vmpzM=' 'sha256-yZ0TUj6pwcAria38ZoSM/4ZkF1bjNrLH/QQGaAu8xS0='".
+ The policy is report-only, so the violation has been logged but no further action has been taken.
+phantom.js:3 Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: "script-src 'self' https://pplx-next-static-public.perplexity.ai https://r2cdn.perplexity.ai/js/count/0.1.0/loader.min.js https://www.dubcdn.com/analytics/script.js https://accounts.google.com/gsi/client https://apis.google.com/js/api.js https://apis.google.com/_/scs/abc-static/_/js/ https://www.youtube.com/iframe_api https://www.youtube.com/s/player/ https://js.stripe.com https://*.js.stripe.com https://www.dropbox.com/static/api/2/dropins.js https://cdn01.boxcdn.net/platform/elements/ https://ah-cdn.merge.dev https://decagon.ai https://cdn.usecanopy.com 'unsafe-inline' 'wasm-unsafe-eval'".
+ The policy is report-only, so the violation has been logged but no further action has been taken.
+evmAsk.js:3 Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: "script-src 'sha256-LgCGb6zRdmniK+vOZIu10D/3s7atcvr/3NkZIVNTfwk=' 'strict-dynamic' https: 'wasm-unsafe-eval' 'sha256-AJCwT9MmMtQPPnm3scs5Ul1VYGCzYFzNdeInvz1hpng=' 'sha256-wL8nwhprgw1nSjQmgI2UzPsQbg8egNZp8HdOW2vmpzM=' 'sha256-yZ0TUj6pwcAria38ZoSM/4ZkF1bjNrLH/QQGaAu8xS0='".
+ The policy is report-only, so the violation has been logged but no further action has been taken.
+evmAsk.js:3 Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: "script-src 'self' https://pplx-next-static-public.perplexity.ai https://r2cdn.perplexity.ai/js/count/0.1.0/loader.min.js https://www.dubcdn.com/analytics/script.js https://accounts.google.com/gsi/client https://apis.google.com/js/api.js https://apis.google.com/_/scs/abc-static/_/js/ https://www.youtube.com/iframe_api https://www.youtube.com/s/player/ https://js.stripe.com https://*.js.stripe.com https://www.dropbox.com/static/api/2/dropins.js https://cdn01.boxcdn.net/platform/elements/ https://ah-cdn.merge.dev https://decagon.ai https://cdn.usecanopy.com 'unsafe-inline' 'wasm-unsafe-eval'".
+ The policy is report-only, so the violation has been logged but no further action has been taken.
+(index):1 Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: "script-src 'sha256-LgCGb6zRdmniK+vOZIu10D/3s7atcvr/3NkZIVNTfwk=' 'strict-dynamic' https: 'wasm-unsafe-eval' 'sha256-AJCwT9MmMtQPPnm3scs5Ul1VYGCzYFzNdeInvz1hpng=' 'sha256-wL8nwhprgw1nSjQmgI2UzPsQbg8egNZp8HdOW2vmpzM=' 'sha256-yZ0TUj6pwcAria38ZoSM/4ZkF1bjNrLH/QQGaAu8xS0='". Note that 'strict-dynamic' is present, so host-based allowlisting is disabled. Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The policy is report-only, so the violation has been logged but no further action has been taken.
+(index):1 Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: "script-src 'self' https://pplx-next-static-public.perplexity.ai https://r2cdn.perplexity.ai/js/count/0.1.0/loader.min.js https://www.dubcdn.com/analytics/script.js https://accounts.google.com/gsi/client https://apis.google.com/js/api.js https://apis.google.com/_/scs/abc-static/_/js/ https://www.youtube.com/iframe_api https://www.youtube.com/s/player/ https://js.stripe.com https://*.js.stripe.com https://www.dropbox.com/static/api/2/dropins.js https://cdn01.boxcdn.net/platform/elements/ https://ah-cdn.merge.dev https://decagon.ai https://cdn.usecanopy.com 'unsafe-inline' 'wasm-unsafe-eval'". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The policy is report-only, so the violation has been logged but no further action has been taken.
+content.js:9 [A12-TRACE] A12_TRACE_18_CONTENT_SCRIPT_LOADED timestamp=2026-12-18T00:55:01.633Z Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+/rest/billing/quota?version=2.18&source=default:1  Failed to load resource: the server responded with a status of 403 ()
+/_pplx-restricted-static-assets/_spa/assets/_restricted/restricted-feature-loader__v3-Ygphh-Zm.js:1  Failed to load resource: the server responded with a status of 403 ()
+main.js?ray=a6ba3325d89dff27:1 [Violation] Permissions policy violation: picture-in-picture is not allowed in this document.
+QZ._b8b8c4930b11eb5a95478161 @ main.js?ray=a6ba3325d89dff27:1
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS Object
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS {isPerplexityPage: true, pageLoaded: true, readyState: 'complete', promptEditorFound: true, promptEditorCandidateCount: 1, …}
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS {isPerplexityPage: true, pageLoaded: true, readyState: 'complete', promptEditorFound: true, promptEditorCandidateCount: 1, …}
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS {isPerplexityPage: true, pageLoaded: true, readyState: 'complete', promptEditorFound: true, promptEditorCandidateCount: 1, …}
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS {isPerplexityPage: true, pageLoaded: true, readyState: 'complete', promptEditorFound: true, promptEditorCandidateCount: 1, …}
+content.js:9 [A12-TRACE] A12_TRACE_19_CONTENT_JOB_RECEIVED timestamp=2026-12-18T00:56:33.732Z {id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', promptLength: 7}
+content.js:9 [A12-TRACE] A12_TRACE_20_EDITOR_SEARCH_STARTED timestamp=2026-12-18T00:56:33.733Z {id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb'}
+content.js:9 [A12-TRACE] A12_TRACE_21_EDITOR_SELECTED timestamp=2026-12-18T00:56:33.734Z {id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', selector: '[contenteditable="true"][role="textbox"]', elementType: 'div', placeholder: null, ariaLabel: 'Type / for search modes', …}
+content.js:9 [A12-TRACE] A12_TRACE_22_PROMPT_INSERTION_STARTED timestamp=2026-12-18T00:56:33.735Z {id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', promptLength: 7}
+content.js:9 [A12-TRACE] A12_TRACE_23_PROMPT_INSERTION_RESULT timestamp=2026-12-18T00:56:34.238Z {id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', editorContainsExpectedPrompt: true}
+content.js:9 [A12-TRACE] A12_TRACE_24_PROMPT_SUBMISSION_ATTEMPTED timestamp=2026-12-18T00:56:34.240Z {id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', method: 'button'}
+content.js:151 [A12-PERPLEXITY] SUBMIT_USING_BUTTON {ariaLabel: 'Submit', title: null, type: 'button'}
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS {isPerplexityPage: true, pageLoaded: true, readyState: 'complete', promptEditorFound: false, promptEditorCandidateCount: 0, …}
+vendors__v3-Bl6unwIU.js:5  GET https://www.perplexity.ai/rest/billing/quota?version=2.18&source=default 403 (Forbidden)
+o @ vendors__v3-Bl6unwIU.js:5
+ss @ platform-core__v3-VfjVeyKa.js:9
+ys @ platform-core__v3-VfjVeyKa.js:9
+fetch @ platform-core__v3-VfjVeyKa.js:9
+n @ platform-core__v3-VfjVeyKa.js:1
+GET @ platform-core__v3-VfjVeyKa.js:1
+GET @ platform-core__v3-VfjVeyKa.js:9
+li @ sidebar-host-shared__v3-D4ohw5hT.js:2
+queryFn @ sidebar-host-shared__v3-D4ohw5hT.js:2
+i @ react-query__v3-D_GK2YZ_.js:1
+_ @ react-query__v3-D_GK2YZ_.js:1
+start @ react-query__v3-D_GK2YZ_.js:1
+fetch @ react-query__v3-D_GK2YZ_.js:1
+#m @ react-query__v3-D_GK2YZ_.js:1
+onSubscribe @ react-query__v3-D_GK2YZ_.js:1
+subscribe @ react-query__v3-D_GK2YZ_.js:1
+(anonymous) @ react-query__v3-D_GK2YZ_.js:1
+Ho @ vendors__v3-Bl6unwIU.js:13
+Bc @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+Tl @ vendors__v3-Bl6unwIU.js:13
+El @ vendors__v3-Bl6unwIU.js:13
+postMessage
+ie @ vendors__v3-Bl6unwIU.js:1
+e.unstable_scheduleCallback @ vendors__v3-Bl6unwIU.js:1
+od @ vendors__v3-Bl6unwIU.js:13
+ad @ vendors__v3-Bl6unwIU.js:13
+(anonymous) @ vendors__v3-Bl6unwIU.js:13
+content.js:209 [A12-PERPLEXITY] PAGE_DIAGNOSTICS {isPerplexityPage: true, pageLoaded: true, readyState: 'complete', promptEditorFound: true, promptEditorCandidateCount: 1, …}
+content.js:174 [A12-PERPLEXITY] RESPONSE_COMPLETE {characters: 65, citationLinks: 0}
+
+
+
+--------------------------------------
+
+
+
+
+background.js:127 [A12-PERPLEXITY] PAGE_DIAGNOSTICS_RECEIVED {tabId: 1777278372, url: 'https://www.perplexity.ai/', pageLoaded: true, promptEditorFound: true, promptEditorCandidateCount: 1, …}
+background.js:127 [A12-PERPLEXITY] PAGE_DIAGNOSTICS_RECEIVED {tabId: 1777278372, url: 'https://www.perplexity.ai/', pageLoaded: true, promptEditorFound: true, promptEditorCandidateCount: 1, …}
+background.js:127 [A12-PERPLEXITY] PAGE_DIAGNOSTICS_RECEIVED {tabId: 1777278372, url: 'https://www.perplexity.ai/', pageLoaded: true, promptEditorFound: true, promptEditorCandidateCount: 1, …}
+background.js:127 [A12-PERPLEXITY] PAGE_DIAGNOSTICS_RECEIVED {tabId: 1777278372, url: 'https://www.perplexity.ai/', pageLoaded: true, promptEditorFound: true, promptEditorCandidateCount: 1, …}
+background.js:127 [A12-PERPLEXITY] PAGE_DIAGNOSTICS_RECEIVED {tabId: 1777278372, url: 'https://www.perplexity.ai/', pageLoaded: true, promptEditorFound: true, promptEditorCandidateCount: 1, …}
+background.js:8 [A12-TRACE] A12_TRACE_14_WORKER_JOB_RECEIVED timestamp=2026-12-18T00:56:33.728Z {id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', promptLength: 7}
+background.js:8 [A12-TRACE] A12_TRACE_15_WORKER_FORWARDING_TO_CONTENT timestamp=2026-12-18T00:56:33.730Z {id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', tabId: 1777278372}
+background.js:127 [A12-PERPLEXITY] PAGE_DIAGNOSTICS_RECEIVED {tabId: 1777278372, url: 'https://www.perplexity.ai/', pageLoaded: true, promptEditorFound: false, promptEditorCandidateCount: 0, …}
+background.js:127 [A12-PERPLEXITY] PAGE_DIAGNOSTICS_RECEIVED {tabId: 1777278372, url: 'https://www.perplexity.ai/', pageLoaded: true, promptEditorFound: true, promptEditorCandidateCount: 1, …}
+background.js:8 [A12-TRACE] A12_TRACE_16_WORKER_CONTENT_RESPONSE timestamp=2026-12-18T00:56:44.241Z {id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', success: true, responseLength: 65}
+background.js:8 [A12-TRACE] A12_TRACE_17_WORKER_COMPLETING_JOB timestamp=2026-12-18T00:56:44.242Z {id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', success: true, responseLength: 65}
+background.js:49 [A12-PERPLEXITY] BRIDGE_JOB_COMPLETED {id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', failed: false}
+
+
+
+-----------------------------------------
+
+
+History API: http://localhost:3001/api/conversations
+Running CLI startup health checks...
+
+[GEMINI BRIDGE] Listening on 127.0.0.1:3004
+[GEMINI BRIDGE] Diagnostic logging ENABLED
+[CLAUDE BRIDGE] Listening on 127.0.0.1:3002
+[COPILOT BRIDGE] Listening on 127.0.0.1:3003
+[A12 Perplexity bridge] Listening on http://127.0.0.1:3005
+[GEMINI BRIDGE] 2026-12-18T00:55:06.038Z CONTENT.JS DIAGNOSTIC MESSAGE RECEIVED {
+  message: 'Gemini dispatcher started',
+  url: 'https://gemini.google.com/app'
+}
+[CLI HEALTH] {
+  a6: { online: true, status: 'online', message: 'Codex ready' },
+  a8: { online: true, status: 'online', message: 'Copilot CLI ready' },
+  a9: {
+    online: false,
+    status: 'offline',
+    message: 'Cursor CLI check failed'
+  },
+  a11: { online: true, status: 'online', message: 'Devin CLI ready' }
+}
+[A12-EXT-TRACE] {"timestamp":"2026-12-18T00:55:33.717Z","traceId":"A12_TRACE_13_WORKER_HEARTBEAT_OK","stage":"worker-heartbeat-ok","metadata":{"connected":true}}
+[A12-TRACE] A12_TRACE_08_BRIDGE_NEXT_REQUESTED timestamp=2026-12-18T00:55:33.722Z { jobAvailable: false, id: undefined }
+[A12-TRACE] A12_TRACE_08_BRIDGE_NEXT_REQUESTED timestamp=2026-12-18T00:56:03.707Z { jobAvailable: false, id: undefined }
+
+New conversation: 4jkxyj
+[A12-TRACE] A12_TRACE_01_INPUT_RECEIVED timestamp=2026-12-18T00:56:23.983Z {
+  id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb',
+  promptLength: 7,
+  promptPreview: 'testing'
+}
+[A12-TRACE] A12_TRACE_02_ENQUEUE_SENDING timestamp=2026-12-18T00:56:23.992Z {
+  id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb',
+  bridgeUrl: 'http://127.0.0.1:3005/enqueue'
+}
+[A12-TRACE] A12_TRACE_06_BRIDGE_ENQUEUE_RECEIVED timestamp=2026-12-18T00:56:23.998Z { id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', promptLength: 7 }
+[A12-TRACE] A12_TRACE_07_BRIDGE_JOB_QUEUED timestamp=2026-12-18T00:56:23.999Z { id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', queueLength: 1 }
+[A12-TRACE] A12_TRACE_03_ENQUEUE_RESPONSE timestamp=2026-12-18T00:56:24.001Z {
+  id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb',
+  status: 202,
+  body: '{"success":true,"id":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb"}'
+}
+[A12-TRACE] A12_TRACE_04_RESULT_POLLING timestamp=2026-12-18T00:56:24.006Z {
+  id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb',
+  status: 404,
+  timestamp: '2026-12-18T00:56:24.006Z'
+}
+[A12-TRACE] A12_TRACE_08_BRIDGE_NEXT_REQUESTED timestamp=2026-12-18T00:56:33.722Z { jobAvailable: true, id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb' }
+[A12-TRACE] A12_TRACE_09_BRIDGE_JOB_DELIVERED timestamp=2026-12-18T00:56:33.723Z { id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', promptLength: 7 }
+[A12-EXT-TRACE] {"timestamp":"2026-12-18T00:56:33.728Z","traceId":"A12_TRACE_14_WORKER_JOB_RECEIVED","stage":"worker-job-received","jobId":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","metadata":{"id":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb"}}
+[A12-EXT-TRACE] {"timestamp":"2026-12-18T00:56:33.730Z","traceId":"A12_TRACE_15_WORKER_FORWARDING_TO_CONTENT","stage":"worker-forwarding-to-content","jobId":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","metadata":{"id":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","tabId":1777278372}}
+[A12-EXT-TRACE] {"timestamp":"2026-12-18T00:56:33.732Z","traceId":"A12_TRACE_19_CONTENT_JOB_RECEIVED","stage":"content-job-received","jobId":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","metadata":{"id":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb"}}
+[A12-EXT-TRACE] {"timestamp":"2026-12-18T00:56:33.733Z","traceId":"A12_TRACE_20_EDITOR_SEARCH_STARTED","stage":"editor-search-started","jobId":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","metadata":{"id":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb"}}
+[A12-EXT-TRACE] {"timestamp":"2026-12-18T00:56:33.734Z","traceId":"A12_TRACE_21_EDITOR_SELECTED","stage":"editor-selected","jobId":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","metadata":{"id":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","selector":"[contenteditable=\"true\"][role=\"textbox\"]","elementType":"div","placeholder":null,"ariaLabel":"Type / for search modes","score":13}}
+[A12-EXT-TRACE] {"timestamp":"2026-12-18T00:56:33.735Z","traceId":"A12_TRACE_22_PROMPT_INSERTION_STARTED","stage":"prompt-insertion-started","jobId":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","metadata":{"id":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb"}}
+[A12-EXT-TRACE] {"timestamp":"2026-12-18T00:56:34.238Z","traceId":"A12_TRACE_23_PROMPT_INSERTION_RESULT","stage":"prompt-insertion-result","jobId":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","metadata":{"id":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb"}}
+[A12-EXT-TRACE] {"timestamp":"2026-12-18T00:56:34.240Z","traceId":"A12_TRACE_24_PROMPT_SUBMISSION_ATTEMPTED","stage":"prompt-submission-attempted","jobId":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","metadata":{"id":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","method":"button"}}
+[A12-EXT-TRACE] {"timestamp":"2026-12-18T00:56:44.241Z","traceId":"A12_TRACE_16_WORKER_CONTENT_RESPONSE","stage":"worker-content-response","jobId":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","metadata":{"id":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","success":true}}
+[A12-EXT-TRACE] {"timestamp":"2026-12-18T00:56:44.242Z","traceId":"A12_TRACE_17_WORKER_COMPLETING_JOB","stage":"worker-completing-job","jobId":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","metadata":{"id":"2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb","success":true}}
+[A12-TRACE] A12_TRACE_10_BRIDGE_COMPLETION_RECEIVED timestamp=2026-12-18T00:56:44.250Z {
+  id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb',
+  containsResponse: true,
+  containsError: false,
+  responseLength: 65
+}
+[A12-TRACE] A12_TRACE_11_BRIDGE_RESULT_RETURNED timestamp=2026-12-18T00:56:44.452Z { id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb', status: 'success' }
+[A12-TRACE] A12_TRACE_04_RESULT_POLLING timestamp=2026-12-18T00:56:44.454Z {
+  id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb',
+  status: 200,
+  timestamp: '2026-12-18T00:56:44.454Z'
+}
+[A12-TRACE] A12_TRACE_05_RESULT_RECEIVED timestamp=2026-12-18T00:56:44.455Z {
+  id: '2be9ff8f-9ef8-4bae-9f93-1dc35e9dbadb',
+  success: true,
+  responseLength: 65,
+  elapsedMs: 20473
+}
+[A12-TRACE] A12_TRACE_08_BRIDGE_NEXT_REQUESTED timestamp=2026-12-18T00:57:03.720Z { jobAvailable: false, id: undefined }
+[A12-TRACE] A12_TRACE_08_BRIDGE_NEXT_REQUESTED timestamp=2026-12-18T00:57:33.712Z { jobAvailable: false, id: undefined }
+
+
+
+-------------------------------------------
+
+
