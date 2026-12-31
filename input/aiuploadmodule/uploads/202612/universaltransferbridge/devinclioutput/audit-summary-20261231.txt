@@ -1,0 +1,53 @@
+Devin CLI Output — Real Bank Connector Audit Summary
+=====================================================
+Date: 2026-12-31
+Source: Devin CLI session output for the Universal Transfer Bridge
+        real bank connector audit.
+Full report: ../real-bank-connector-audit.txt
+
+Audit complete. Report written to diagnostics\real-bank-connector-audit.txt
+and uploaded to GitHub (commit 285c1a8, verified on remote main;
+previous files preserved).
+
+URL: https://github.com/shirdan/ai-shortcut-uploads/blob/main/input/aiuploadmodule/uploads/202612/universaltransferbridge/real-bank-connector-audit.txt
+
+## Key findings
+
+SCOTIABANK
+- Two layers exist: a simulated seam (server/banks/ScotiabankAdapter.ts,
+  local SQLite only) and a real Plaid adapter
+  (server/adapters/scotiabank/PlaidAdapter.ts) implementing the full
+  Link -> token exchange -> encrypted storage -> accounts/balances/
+  transactions flow. Frontend Plaid Link wiring is already in App.tsx.
+- Plaid is READ-ONLY - transfers explicitly return unsupported_capability.
+  Real payment initiation needs Scotia TranXact APIs
+  (developer.scotiabank.com: EFT, wire, Interac e-Transfer for Business)
+  which are CORPORATE/COMMERCIAL ONLY behind Developer Portal approval.
+  Flinks covers Scotiabank for data and has a request-money payment
+  product, but that's a separate build. Personal-account payments:
+  no self-serve channel exists.
+
+SBI
+- SBIInnoHubAdapter is an honest boundary: OAuth2 client-credentials
+  skeleton with endpoint paths deliberately unmapped; everything returns
+  provider_approval_required.
+- Verified reality: NO public retail/personal API exists. Real channels
+  are yono Business API Banking (sandbox at apihub.yonobusiness.sbi -
+  CURRENT/corporate accounts only, STP/non-STP payment APIs) and
+  SBI Innovation Hub/APIX (institutional partnership). Personal savings
+  accounts have no sanctioned API path.
+
+ENGINE
+- Solid orchestration: idempotency keys + per-key locks + atomic persist,
+  Uncertain-state quarantine, reconcile-never-resubmit, encrypted token
+  storage.
+- Critical gaps: the engine NEVER calls bank initiateTransfer - money
+  movement is 100% the payment rail (Wise, CAD->INR only). Nothing debits
+  the actual bank account; Wise pays out from its own balance. INR->CAD
+  has no live rail. FX rate is manual. Account selection is hardcoded per
+  direction.
+
+Smallest path: Plaid creds -> real Scotiabank data now; SBI blocked on
+corporate/partner approval; Wise sandbox -> real CAD->INR payout;
+INR->CAD needs a new rail or business banking agreement. Full step-by-step
+plan and file-modification list are in the report.
