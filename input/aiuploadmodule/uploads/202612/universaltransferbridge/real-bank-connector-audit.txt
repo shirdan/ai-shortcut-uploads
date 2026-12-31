@@ -1,0 +1,428 @@
+================================================================================
+UNIVERSAL TRANSFER BRIDGE — REAL BANK CONNECTOR AUDIT
+================================================================================
+Date: 2026-12-31
+Project: C:\Users\sid\Desktop\opt\dev\universaltransferbridge
+Scope: Scotiabank + SBI adapters, transfer engine, real-connectivity feasibility.
+Mode: READ-ONLY AUDIT — no source code, config, or data files were modified.
+================================================================================
+
+--------------------------------------------------------------------------------
+0. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+The codebase is architecturally honest and well-structured: it already separates
+"bank connectivity" (read account data) from "money movement" (payment rails),
+declares capabilities explicitly, and refuses to simulate when live mode is
+requested. However, NO real bank connectivity is currently possible:
+
+  - Scotiabank: a genuine Plaid adapter exists and is production-shaped, but it
+    is READ-ONLY (balances/transactions). Plaid cannot move money. Real
+    Scotiabank payment initiation requires either a corporate Scotia TranXact
+    API agreement or a business e-Transfer/EFT arrangement.
+  - SBI: only a boundary adapter exists. SBI has no public retail API.
+    Personal savings accounts have NO sanctioned API channel at all. Real
+    access requires either a corporate yono Business API Banking account
+    (CURRENT accounts only) or an SBI Innovation Hub/APIX partnership.
+  - Money movement: the Wise rail implements CAD→INR only. INR→CAD has no
+    live rail. Even CAD→INR does not debit the user's actual bank account —
+    it pays out from the Wise balance, which must be funded separately.
+
+Bottom line: today the app can show REAL Scotiabank balances (via Plaid, once
+credentials exist) and REAL SBI data only behind an institutional partnership.
+Real two-way bank-to-bank transfers are NOT achievable with any currently
+configured channel; they require business banking agreements.
+
+--------------------------------------------------------------------------------
+1. SCOTIABANK ADAPTER AUDIT
+--------------------------------------------------------------------------------
+
+1.1 Files
+  server/banks/ScotiabankAdapter.ts      — legacy simulated seam (22 lines)
+  server/adapters/scotiabank/PlaidAdapter.ts — real Plaid adapter (248 lines)
+  server/adapters/registry.ts            — selects Plaid vs simulated
+
+1.2 Simulated layer: server/banks/ScotiabankAdapter.ts
+  - Implements the small legacy BankAdapter interface (getAccount/connect/
+    adjustBalance) backed entirely by the local `accounts` SQLite table.
+  - No authentication, no endpoints, no network calls. Seed data:
+    "Daily chequing ·· 4821", balance 8420.55 CAD (hardcoded seed in
+    database.ts line 73).
+  - Its own comment states it is a "simulated adapter seam" for a future
+    authorized integration.
+  - Still used by server/index.ts to back GET /api/accounts (cached view).
+
+1.3 Live layer: server/adapters/scotiabank/PlaidAdapter.ts
+  Authentication: OAuth2 via Plaid Link. Flow implemented:
+    connect()            -> POST /link/token/create (products: auth,
+                            transactions; country CA)
+    completeConnection() -> POST /item/public_token/exchange; stores
+                            access_token AES-256-GCM encrypted in
+                            bank_connections.access_token_encrypted
+                            (requires UTB_CREDENTIAL_KEY)
+    getConnectionStatus()-> POST /item/get
+    disconnect()         -> POST /item/remove + clears stored token
+  Endpoints used (all Plaid-hosted, hosts sandbox/development/production
+  .plaid.com selected by PLAID_ENV):
+    /link/token/create, /item/public_token/exchange, /item/get,
+    /item/remove, /accounts/get, /transactions/get
+  Account discovery: /accounts/get -> DiscoveredAccount[] (mask, balances,
+    currency, type/subtype). Marks account synced in local DB.
+  Balance retrieval: embedded in /accounts/get balances.current/available.
+  Transaction history: /transactions/get with from/to/count (max 500),
+    mapped to BankTransaction.
+  Transfer initiation: EXPLICITLY unsupported — returns
+    unsupported_capability("Plaid account aggregation is read-only and does
+    not support payment initiation for Scotiabank").
+  Transfer status: unsupported.
+  validateTransfer(): implemented — fetches accounts and checks available
+    balance >= required amount. Used by the engine as a pre-debit check.
+  Mock components: none inside the adapter. The simulated fallback lives in
+    SimulatedBankAdapter selected by registry when Plaid creds absent.
+
+1.4 Frontend wiring
+  src/App.tsx loads https://cdn.plaid.com/link/v2/stable/link-initialize.js,
+  calls POST /api/accounts/:bank/connect (or /api/banks/:bank/link-token),
+  opens Plaid Link with the returned link_token, then posts the public_token
+  to /api/banks/:bank/complete. UI flow is complete.
+
+1.5 Compatibility evaluation
+  Plaid (implemented): read-only account data for Scotiabank Canada personal
+    accounts. Auth via OAuth inside Plaid Link — no MFA bypass; the user
+    authenticates at Scotiabank inside Plaid's flow. Sandbox available with
+    self-serve Plaid account; production requires Plaid approval + Scotiabank
+    OAuth app enablement. CANNOT initiate payments — confirmed in code and
+    consistent with Plaid's Scotiabank coverage.
+  Flinks: Scotiabank IS on Flinks' supported-institution list (Canada).
+    Flinks covers account data aggregation comparably to Plaid. Flinks Pay
+    additionally supports account-to-account payments over Interac
+    e-Transfer Request Money and EFT rails — BUT that is a customer-approved
+    request-money flow (payer approves in their own bank), not a
+    merchant-initiated debit. Would be a separate integration; not present.
+  Scotia TranXact (developer.scotiabank.com): REAL first-party option.
+    Publishes APIs including "Account Balance & Transactions" and payment
+    APIs (EFT Payments, Wire Payments, Interac e-Transfer for Business,
+    Request-for-Payment, Payment Track & Trace). Base host observed in public
+    spec mirrors: developer.api.scotiabank.com. Auth: OAuth2
+    client_credentials. HOWEVER: intended for Corporate/Commercial customers
+    and Financial Services Partners — requires a Scotiabank business
+    relationship and Developer Portal approval (company email, eligibility
+    assessment). A separate "Open Banking" personal-data product is listed as
+    "coming soon" — not yet available. Personal chequing/savings accounts are
+    NOT reachable through TranXact today.
+  Direct Scotiabank retail API: does not exist publicly.
+
+  Verdict: account-data connectivity = achievable now (Plaid creds only).
+  Payment initiation from a personal Scotiabank account = NOT achievable via
+  any self-serve channel; requires business banking (TranXact/EFT/Interac
+  for Business) or a Flinks Pay-style request-money arrangement.
+
+--------------------------------------------------------------------------------
+2. SBI ADAPTER AUDIT
+--------------------------------------------------------------------------------
+
+2.1 Files
+  server/banks/SBIAdapter.ts                 — legacy simulated seam (22 lines)
+  server/adapters/sbi/SBIInnoHubAdapter.ts   — partner-gateway boundary (160 lines)
+  server/adapters/registry.ts                — selects SBIInnoHub vs simulated
+
+2.2 Simulated layer: server/banks/SBIAdapter.ts
+  Same pattern as Scotiabank: local `accounts` row only, no network. Seed:
+  "Savings account ·· 7306", balance 284650 INR (database.ts line 74).
+
+2.3 Live layer: server/adapters/sbi/SBIInnoHubAdapter.ts
+  Authentication: OAuth2 client_credentials against
+    {SBI_INNOHUB_BASE_URL}/oauth/token, token cached in memory until expiry.
+    Implemented but never reachable in practice (no public token endpoint
+    exists without a partnership).
+  Data operations: partnerGet() performs GET {baseUrl}{path} with Bearer
+    token for paths taken from env SBI_API_ACCOUNTS_PATH /
+    SBI_API_TRANSACTIONS_PATH — deliberately left UNCONFIGURED because the
+    real endpoint paths must come from the approved SBI/APIX API catalogue.
+    Without them it returns an explicit error, not fabricated data.
+  Account discovery / balances / transactions: coded generically
+    (getAccounts expects {accounts: DiscoveredAccount[]}); NOT verified
+    against any real SBI schema.
+  Transfers: validateTransfer/initiateTransfer/getTransferStatus ALL return
+    provider_approval_required unconditionally.
+  connect(): always returns provider_approval_required — correctly reflects
+    that SBI linking is institutional, not self-serve.
+  Mock components: none; everything is gated or errors explicitly.
+
+2.4 Real-world SBI channels (verified via public sources)
+  - Public retail API (YONO SBI / OnlineSBI personal): DOES NOT EXIST.
+    Personal savings accounts cannot be linked by any self-serve API.
+  - yono Business API Banking (apihub.yonobusiness.sbi sandbox portal):
+    REAL channel, but ONLY for SBI CURRENT (corporate) accounts. Offers
+    account info, balance, statement, and payment APIs (STP direct posting
+    and non-STP maker-checker flows) for ERP/accounting integration.
+    Onboarding: register on the sandbox API hub (digital for sole
+    proprietors); multi-user entities require a one-time branch visit and
+    board resolution. Requires an existing SBI current account.
+  - SBI Innovation Hub (with APIX): fintech/partner platform, secure sandbox
+    + 250+ APIs. Institutional partnership and approval required — this is
+    what SBIInnoHubAdapter was built for.
+  - Account-type distinction: savings = no API; current/corporate =
+    yono Business API Banking; neither supports a "personal app pulls money"
+    model — API Banking is designed for a business debiting ITS OWN account.
+  - Plaid/Flinks: do not cover SBI (Flinks is Canada/US only).
+
+--------------------------------------------------------------------------------
+3. TRANSFER ENGINE AUDIT (server/transferEngine.ts + database.ts)
+--------------------------------------------------------------------------------
+
+3.1 Flow (createTransfer)
+  1. Validates direction/amount/method (amount <= 1,000,000).
+  2. Idempotency: caller key or auto-UUID; per-key in-process async lock
+     serializes concurrent identical submissions.
+  3. Dedup: getTransactionByIdempotencyKey — replay returns original row
+     (duplicate:true, HTTP 200 vs 201).
+  4. Quote: getCadInrRate() from exchange_rates table (seeded 61.25; no live
+     FX feed — PUT /api/rate is manual).
+  5. Pre-debit validation via SENDER bank adapter's validateTransfer()
+     (live balance check for Plaid; local ledger for simulated).
+  6. Rail check: getPaymentRail().supportsRoute(sendCurrency, receiveCurrency).
+  7. Persists transaction (status Pending) + idempotency key atomically.
+  8. Executes rail.createPayout with the idempotency key as
+     customerTransactionId.
+  9. Outcome mapping: throw/timeout -> Uncertain (NEVER auto-resubmit);
+     explicit rejection -> Failed; success -> Completed/Processing.
+ 10. Simulated rail only: applies local ledger deltas (sender debit incl.
+     fee, receiver credit). Live rails do NOT adjust local balances —
+     comment states "the bank/provider is authoritative".
+
+3.2 FX conversion
+  quoteFor(): CAD_TO_INR uses cadInr directly; INR_TO_CAD uses 1/cadInr.
+  Per-method rateAdjustment is applied to the PAIR rate then inverted for
+  INR_TO_CAD — consistent both directions. receiveAmount = amount * applied
+  rate, rounded to 2dp. NOTE: the engine's `rate` stored is the QUOTED rate,
+  but the actual payout rate/amount is whatever the rail returns — with Wise,
+  targetAmount is sent so INR received is fixed; CAD debited from the Wise
+  balance may differ from `amount` once Wise pricing applies. The local
+  `fee` is a flat display fee ($1.99–$9.99), NOT the real Wise fee — real
+  fees are embedded in the Wise rate/quote and are not reconciled locally.
+
+3.3 Account selection
+  Hardcoded: sender = scotiabank for CAD_TO_INR, sbi for INR_TO_CAD
+  (transferEngine.ts lines 92–93). There is no UI/engine path to choose a
+  different account — with multiple real accounts per bank (Plaid returns
+  several), validateTransfer falls back to "first account in currency" when
+  the bank-level id is passed. This is a real gap for multi-account use.
+
+3.4 Persistence
+  SQLite (better-sqlite3, WAL): accounts, exchange_rates, transactions,
+  bank_connections (encrypted tokens), idempotency_keys. Transactions table
+  stores provider + provider_reference for reconciliation. Bank-discovered
+  accounts/transactions are NOT persisted locally — each call hits the
+  provider live.
+
+3.5 Error handling / dedup
+  Strong: explicit error codes mapped to HTTP statuses (400/409/422/502/503/
+  504), Uncertain-state quarantine, reconcileTransfer() polls the rail for
+  authoritative status and never resubmits. Duplicate prevention is solid
+  (DB unique key + in-process lock; note the lock is per-process — a
+  multi-instance deployment would need the DB constraint, which exists via
+  PRIMARY KEY on idempotency_keys.key).
+
+3.6 Gaps relevant to "real bank" goal
+  a. The engine NEVER calls bank adapter initiateTransfer() — money movement
+     is 100% the payment rail's job. A "real" transfer today means "Wise
+     pays out from the Wise account balance"; nothing debits the actual
+     Scotiabank/SBI account. Closing this requires either (i) funding the
+     Wise balance from the bank (manual or via a bank payment API), or
+     (ii) extending the engine to call a bank-side payment API.
+  b. INR→CAD has no live rail (Wise doesn't offer it; simulated only).
+  c. Local `accounts` balances are static seeds; live adapters don't write
+     discovered balances back, so GET /api/accounts mixes stale simulated
+     balances with live connection status.
+  d. FX rate is manual (PUT /api/rate) — no market feed.
+  e. validateTransfer for Plaid only checks balance; it does not reserve
+     funds, so concurrent transfers could overdraw between check and payout.
+
+--------------------------------------------------------------------------------
+4. REAL CONNECTIVITY FEASIBILITY MATRIX
+--------------------------------------------------------------------------------
+
+SCOTIABANK
+  Channel                | Account data        | Payments              | Access requirement
+  -----------------------|---------------------|-----------------------|----------------------------------
+  Plaid (implemented)    | YES — personal CA   | NO (read-only)        | Self-serve Plaid account;
+                         | chequing/savings    |                       | sandbox free; prod needs Plaid
+                         |                     |                       | approval. OAuth via Plaid Link.
+  Flinks                 | YES — Scotiabank on | Flinks Pay: Interac   | Flinks business account;
+                         | supported list      | RM / EFT request-money| consent-based, customer approves
+                         |                     | (payer-initiated)     | in own bank. Separate build.
+  Scotia TranXact APIs   | YES — business      | YES — EFT, wire,      | Scotiabank corporate/commercial
+  (developer.scotiabank  | deposit accounts    | Interac e-Transfer    | customer + Developer Portal
+   .com)                 | + statements        | for Business, RFP,    | approval (company email,
+                         |                     | track & trace         | eligibility review). OAuth2
+                         |                     |                       | client_credentials.
+                         |                     |                       | Personal accounts: NOT eligible.
+  "Open Banking" (Scotia)| Listed "coming soon"| —                     | Not yet available.
+  Direct retail API      | NONE                | NONE                  | Does not exist.
+
+SBI
+  Channel                     | Account data        | Payments              | Access requirement
+  ----------------------------|---------------------|-----------------------|----------------------------------
+  yono Business API Banking   | YES — CURRENT       | YES — payment APIs    | Existing SBI current account;
+  (apihub.yonobusiness.sbi    | accounts, balance,  | (STP direct posting & | sandbox portal registration
+   sandbox)                   | statements          | non-STP maker-checker)| (digital for sole prop;
+                              |                     | to own account/ERP    | branch visit + board resolution
+                              |                     |                       | for others). NO personal
+                              |                     |                       | savings access.
+  SBI Innovation Hub / APIX  | YES (partner scope) | YES (partner scope)   | Institutional partnership +
+                              |                     |                       | approval; 250+ APIs, sandbox.
+                              |                     |                       | What SBIInnoHubAdapter targets.
+  YONO SBI / OnlineSBI retail | NONE — no public API| NONE                  | Not available to individuals.
+  Plaid / Flinks              | NOT SUPPORTED       | NOT SUPPORTED         | Canada/US aggregators only.
+
+KEY DISTINCTION: every real SBI payment channel debits a CORPORATE CURRENT
+account for business purposes. There is no API path for a personal savings
+account, and no channel lets a third-party app pull money from a personal
+account anywhere in this audit.
+
+--------------------------------------------------------------------------------
+5. IMPLEMENTATION PLAN — smallest safe steps
+--------------------------------------------------------------------------------
+Assumptions: no MFA bypass, no real transactions during development, all work
+behind existing capability/error reporting.
+
+STEP A — Real Scotiabank account data (small, self-serve)
+  1. Create .env from .env.example; generate UTB_CREDENTIAL_KEY
+     (node -e "console.log(require('crypto').randomBytes(32).toString('hex'))").
+  2. Sign up at dashboard.plaid.com; set PLAID_CLIENT_ID/SECRET, start with
+     PLAID_ENV=sandbox.
+  3. Run app, connect Scotiabank via Plaid Link (UI already implemented).
+  4. Verify GET /api/banks/scotiabank/accounts + /transactions return real
+     (sandbox) data. Production: Plaid approval + Scotiabank OAuth enablement.
+  Files: none (configuration only). Optional: persist discovered accounts.
+
+STEP B — Real Scotiabank BALANCE in dashboard
+  5. Extend GET /api/accounts (or add sync endpoint) to write the Plaid
+     account's current balance into the local accounts table (or return live
+     data directly) so the UI stops showing the 8420.55 seed.
+  Files: server/index.ts, optionally server/database.ts (account mapping for
+  multiple Plaid accounts — today only one 'scotiabank' row exists).
+
+STEP C — Real SBI account data (BLOCKED on partnership — two paths)
+  Path C1 (corporate): open SBI current account -> register on
+    apihub.yonobusiness.sbi sandbox -> implement a new
+    server/adapters/sbi/YonoBusinessAdapter.ts using documented yono Business
+    API Banking endpoints (account summary/balance/statement, payments).
+    Requires corporate credentials + board resolution if multi-user.
+  Path C2 (fintech): apply to SBI Innovation Hub/APIX; on approval, finish
+    SBIInnoHubAdapter by mapping SBI_API_ACCOUNTS_PATH /
+    SBI_API_TRANSACTIONS_PATH from the approved catalogue.
+  Personal savings: NO PATH EXISTS — document as unsupported.
+  Files: server/adapters/sbi/* (new adapter or complete existing),
+  server/config.ts (new env vars), server/adapters/registry.ts (selection).
+
+STEP D — Real transaction history
+  - Scotiabank: already implemented via Plaid /transactions/get (Step A).
+  - SBI: comes free with whichever SBI channel is approved (Step C).
+
+STEP E — Authorized CAD→INR transfer (money movement)
+  Current Wise rail covers payout CAD→INR to an INR beneficiary. To make it a
+  REAL bank-funded transfer:
+  6. Wise Platform business account; WISE_API_TOKEN/PROFILE_ID; create the
+     SBI INR recipient (UPI/IMPS) -> WISE_SBI_BENEFICIARY_ID. Set
+     UTB_PAYMENT_RAIL=wise, WISE_BASE_URL to sandbox first.
+  7. Funding gap: Wise pays out from its balance. Either (a) manually fund
+     the Wise account from Scotiabank and treat bank debit as out-of-band
+     reconciliation, or (b) for business Scotiabank customers, use TranXact
+     EFT/wire API to fund Wise — requires Step F-style corporate access.
+  8. Test end-to-end in sandbox/small amounts with real approval.
+  Files: server/payments/wise.ts is already implemented (unverified live —
+  needs sandbox test); possibly a funding/reconciliation adapter.
+
+STEP F — Authorized INR→CAD transfer
+  9. Wise does not offer INR→CAD. Options: a second rail (e.g., a Canadian
+     disbursement provider that accepts INR collection, or Wise's reverse
+     corridor if offered for the profile), or bank-side IMPS/NEFT inward +
+     Scotiabank wire out via TranXact (business only). Requires a new
+     PaymentRail implementation in server/payments/ + registry entry.
+  This is the largest missing piece — no currently configured provider
+  supports it.
+
+STEP G — Reliable transfer confirmation
+  10. Wise rail already implements getPayoutStatus + engine reconcile path.
+      Add: periodic reconciliation job for stuck Processing/Uncertain rows,
+      webhook endpoint for provider callbacks (currently polling only),
+      and status mapping verification against live Wise statuses.
+  Files: server/index.ts (webhook route), server/transferEngine.ts
+  (scheduler), server/payments/wise.ts (webhook signature verification).
+
+STEP H — Bank-side debit initiation (only if business accounts obtained)
+  11. If Scotiabank TranXact access is granted: implement
+      initiateTransfer/getTransferStatus in a new TranXact adapter
+      (EFT/wire/e-Transfer for Business) and wire the engine to debit the
+      bank account in addition to the rail payout.
+  12. If SBI current-account API Banking access is granted: implement
+      payment initiation (STP/non-STP) in the SBI adapter for INR→CAD
+      funding leg.
+  Files: new adapters under server/adapters/{scotiabank,sbi}/,
+  server/transferEngine.ts (orchestration change — currently never calls
+  bank initiateTransfer), server/adapters/types.ts (may need beneficiary
+  fields on TransferRequest).
+
+ORDERING: A→B (Scotiabank data, self-serve) → C (SBI, blocked externally)
+→ D (free with A/C) → E (Wise sandbox) → G (reliability) → F/H (need
+business banking decisions).
+
+--------------------------------------------------------------------------------
+6. FILES THAT WOULD NEED MODIFICATION / CREATION
+--------------------------------------------------------------------------------
+Configuration only (Steps A,B-config):
+  .env (new, gitignored) — Plaid/Wise/SBI credentials, UTB_CREDENTIAL_KEY
+
+Existing files to modify:
+  server/index.ts            — surface live balances in /api/accounts; webhook
+                               route; possibly per-account selection params
+  server/database.ts         — multi-account mapping (bank_connections or new
+                               discovered_accounts table); balance sync writes
+  server/transferEngine.ts   — account selection beyond hardcoded bank ids;
+                               optional bank-side debit step; reconciliation
+                               scheduler hook
+  server/config.ts           — new env vars for chosen SBI channel and any
+                               new rails/providers
+  server/adapters/registry.ts— register new adapters/rails
+  server/payments/registry.ts— register INR→CAD rail when chosen
+  server/adapters/types.ts   — TransferRequest beneficiary fields if bank-side
+                               payments are added
+  src/App.tsx / src/types.ts — multi-account picker, live balance display,
+                               INR→CAD rail status surfacing
+  .env.example               — document new variables
+
+New files (depending on chosen channels):
+  server/adapters/sbi/YonoBusinessAdapter.ts (or complete
+    SBIInnoHubAdapter.ts endpoint mapping)
+  server/adapters/scotiabank/TranXactAdapter.ts (only with corporate approval)
+  server/adapters/scotiabank/FlinksAdapter.ts (optional Flinks Pay eval)
+  server/payments/<new-rail>.ts for INR→CAD
+  tests/*.test.ts — extend suites per adapter/rail
+
+--------------------------------------------------------------------------------
+7. CONFIRMED vs HYPOTHESIS
+--------------------------------------------------------------------------------
+Confirmed from code: all adapter capabilities, engine flow, simulated
+fallbacks, Wise CAD→INR-only scope, hardcoded account selection, manual FX,
+absence of bank-side debit in the engine.
+
+Confirmed from public provider docs/search: Scotiabank Developer Portal +
+TranXact API catalogue (business-only, OAuth2 client credentials); "Open
+Banking" listed as coming soon; Flinks covers Scotiabank (CA) for account
+data and offers Interac RM/EFT request-money payments; SBI has no public
+retail API; yono Business API Banking sandbox exists for CURRENT accounts
+with payment APIs; SBI Innovation Hub/APIX partnership model.
+
+Hypotheses / unverified:
+  - Wise Platform implementation is written from docs but never tested
+    against sandbox/live (code comment says so).
+  - Exact yono Business API Banking endpoint paths/schemas are behind the
+    partner portal — not verified.
+  - Whether Flinks Pay supports Scotiabank as a payer institution for
+    Interac RM needs checking against Flinks' live /Institutions data.
+  - Plaid production access for Scotiabank specifically requires Plaid
+    approval — standard Plaid gating, expected but not verified here.
+================================================================================
+END OF AUDIT
+================================================================================
