@@ -1,0 +1,255 @@
+================================================================================
+NPM NETWORK DIAGNOSTIC REPORT
+================================================================================
+Date/Time (local): 2026-12-31T15:33:00-05:00 (approx; commands ran 15:33-15:36)
+Project directory: C:\Users\sid\Desktop\opt\dev\cryptus\cryptomyner
+Host OS: Microsoft Windows 10 Home Single Language
+Node.js: v24.14.1
+npm: 11.11.0
+Mode: READ-ONLY DIAGNOSTICS - no files, config, caches, or permissions modified
+        (only this report file was created)
+================================================================================
+
+--------------------------------------------------------------------------------
+1. DNS DIAGNOSTICS
+--------------------------------------------------------------------------------
+Command: powershell -NoProfile -Command "Resolve-DnsName registry.npmjs.org"
+Exit code: 0
+
+Output (complete):
+  Name                Type  TTL  Section  IPAddress
+  registry.npmjs.org  AAAA  94   Answer   2606:4700::6810:922
+  registry.npmjs.org  AAAA  94   Answer   2606:4700::6810:422
+  registry.npmjs.org  AAAA  94   Answer   2606:4700::6810:122
+  registry.npmjs.org  AAAA  94   Answer   2606:4700::6810:222
+  registry.npmjs.org  AAAA  94   Answer   2606:4700::6810:722
+  registry.npmjs.org  AAAA  94   Answer   2606:4700::6810:22
+  registry.npmjs.org  AAAA  94   Answer   2606:4700::6810:522
+  registry.npmjs.org  AAAA  94   Answer   2606:4700::6810:822
+  registry.npmjs.org  AAAA  94   Answer   2606:4700::6810:b22
+  registry.npmjs.org  AAAA  94   Answer   2606:4700::6810:322
+  registry.npmjs.org  AAAA  94   Answer   2606:4700::6810:a22
+  registry.npmjs.org  AAAA  94   Answer   2606:4700::6810:622
+  registry.npmjs.org  A     110  Answer   104.16.0.34
+  registry.npmjs.org  A     110  Answer   104.16.6.34
+  registry.npmjs.org  A     110  Answer   104.16.3.34
+  registry.npmjs.org  A     110  Answer   104.16.2.34
+  registry.npmjs.org  A     110  Answer   104.16.7.34
+  registry.npmjs.org  A     110  Answer   104.16.10.34
+  registry.npmjs.org  A     110  Answer   104.16.8.34
+  registry.npmjs.org  A     110  Answer   104.16.4.34
+  registry.npmjs.org  A     110  Answer   104.16.1.34
+  registry.npmjs.org  A     110  Answer   104.16.5.34
+  registry.npmjs.org  A     110  Answer   104.16.11.34
+  registry.npmjs.org  A     110  Answer   104.16.9.34
+
+Errors: none.
+
+--------------------------------------------------------------------------------
+2. TCP CONNECTIVITY
+--------------------------------------------------------------------------------
+Command: powershell -NoProfile -Command 'Test-NetConnection registry.npmjs.org -Port 443'
+Exit code: 0
+
+Output:
+  ComputerName             : registry.npmjs.org
+  RemoteAddress            : 104.16.10.34
+  TcpTestSucceeded         : True
+  NameResolutionSucceeded  : True
+  ResolvedAddresses        : 104.16.10.34, 104.16.8.34, 104.16.4.34,
+                             104.16.1.34, 104.16.5.34, 104.16.11.34,
+                             104.16.9.34, 104.16.0.34, 104.16.6.34,
+                             104.16.3.34, 104.16.2.34, 104.16.7.34
+
+Errors: none. TCP/443 connection to Cloudflare-fronted registry SUCCEEDED.
+
+--------------------------------------------------------------------------------
+3. INDEPENDENT HTTPS CONNECTIVITY (curl.exe, not npm)
+--------------------------------------------------------------------------------
+Command: curl.exe -I --connect-timeout 10 --max-time 20 https://registry.npmjs.org/react
+Exit code: 0
+
+Output (headers):
+  HTTP/1.1 200 OK
+  Date: Thu, 31 Dec 2026 20:33:04 GMT
+  Content-Type: application/json
+  Connection: keep-alive
+  CF-Ray: a72c0ea4ddb11693-YYZ
+  CF-Cache-Status: HIT
+  Accept-Ranges: bytes
+  Access-Control-Allow-Origin: *
+  Age: 209
+  Cache-Control: public, max-age=300
+  ETag: "24bb5e67c5acfe6ade564ae93057cc21"
+  Last-Modified: Tue, 22 Dec 2026 16:21:59 GMT
+  Server: cloudflare
+  Vary: accept-encoding, accept
+  set-cookie: __cf_bm=...; HttpOnly; SameSite=None; Partitioned; Secure;
+              Path=/; Domain=npmjs.org; Expires=... GMT
+
+Errors: none. TLS handshake and HTTPS GET both succeeded; HTTP 200 returned.
+
+--------------------------------------------------------------------------------
+4. PROXY ENVIRONMENT INSPECTION
+--------------------------------------------------------------------------------
+Command: PowerShell enumerating environment variables (both process/user/machine
+         scopes via [Environment]::GetEnvironmentVariable).
+
+Results (no credentials present in any variable; nothing needed redaction):
+  HTTP_PROXY            = <not set>
+  HTTPS_PROXY           = <not set>
+  NO_PROXY              = <not set>
+  http_proxy            = <not set>
+  https_proxy           = <not set>
+  no_proxy              = <not set>
+  npm_config_proxy      = <not set>
+  npm_config_https_proxy= <not set>
+  npm_config_registry   = <not set>
+
+--------------------------------------------------------------------------------
+5. NPM CONFIGURATION (read-only)
+--------------------------------------------------------------------------------
+Commands: npm config get <key> for each key; npm config ls -l (filtered).
+
+Effective values:
+  registry        = https://registry.npmjs.org/
+  proxy           = null
+  https-proxy     = null
+  strict-ssl      = true
+  fetch-timeout   = 300000 (5 min)
+  fetch-retries   = 2
+  cache           = C:\Users\sid\AppData\Local\npm-cache
+  cafile          = null
+  userconfig      = C:\Users\sid\.npmrc   (file does NOT exist - no user config)
+  globalconfig    = C:\Users\sid\AppData\Roaming\npm\etc\npmrc  (file does NOT exist)
+  noproxy         = [""]
+
+No credentials or tokens found in either npmrc (files absent). No proxy
+configuration anywhere in npm or environment.
+
+--------------------------------------------------------------------------------
+6. NPM CACHE INSPECTION
+--------------------------------------------------------------------------------
+Cache location: C:\Users\sid\AppData\Local\npm-cache
+Total size:     ~2,172,582,765 bytes (~2.17 GB)
+Structure:      _cacache, _logs, _npx
+_cacache index entries: 797 index-v5 files
+
+Index scan for project dependencies found cached metadata/tarball entries for:
+  - registry.npmjs.org/react
+  - registry.npmjs.org/vite
+  - registry.npmjs.org/typescript
+  - registry.npmjs.org/@vitejs%2fplugin-react
+(No index entries found for react-dom, lucide-react, @tauri-apps/cli,
+ @types/react, @types/react-dom in the quick scan - coverage may be partial
+ since the scan grepped index content, not all packument versions.)
+
+Project state:
+  package-lock.json : ABSENT
+  node_modules      : ABSENT
+  .npmrc (project)  : ABSENT
+
+Assessment: The cache is large and contains at least some of the needed
+packages, so a fully-offline `npm ci` is NOT possible (no lockfile), but
+`npm install --prefer-offline` would likely reuse cached tarballs where
+available. Cache alone cannot guarantee a complete offline install.
+
+--------------------------------------------------------------------------------
+7. NEARBY DEPENDENCY INSPECTION
+--------------------------------------------------------------------------------
+Searched C:\Users\sid\Desktop\opt\dev (depth 3) for node_modules and
+package-lock.json. Found:
+
+  ai-control-center\node_modules          (has package-lock.json)
+    react 19.3.0, react-dom 19.3.0, vite 8.3.2, typescript 6.0.3,
+    @vitejs/plugin-react 6.1.1, @types/react 19.3.0,
+    @types/react-dom 19.3.0
+    (NO @tauri-apps/cli, NO lucide-react)
+    NOTE: also 5 backup copies under bin\backups.00/01/03/04
+
+  github-upload-module\node_modules       (has package-lock.json)
+    typescript 5.9.3 only (no react/vite/etc.)
+
+  universaltransferbridge\node_modules    (has package-lock.json)
+    react 18.3.1, react-dom 18.3.1, vite 6.4.6, typescript 5.7.3,
+    @vitejs/plugin-react 4.7.0, lucide-react 0.468.0,
+    @types/react 18.3.33, @types/react-dom 18.3.7
+    (NO @tauri-apps/cli)
+
+Compatibility vs cryptomyner package.json requirements:
+  Required: react ^18.3.1, react-dom ^18.3.1, vite ^6.0.5,
+            typescript ~5.6.3, @vitejs/plugin-react ^4.3.4,
+            @tauri-apps/cli ^2.0.0, lucide-react ^0.468.0,
+            @types/react ^18.3.12, @types/react-dom ^18.3.1
+
+  universaltransferbridge satisfies MOST frontend deps:
+    react 18.3.1 (exact), react-dom 18.3.1 (exact),
+    vite 6.4.6 (satisfies ^6.0.5), @vitejs/plugin-react 4.7.0
+    (satisfies ^4.3.4), lucide-react 0.468.0 (exact),
+    @types/react 18.3.33 (satisfies ^18.3.12),
+    @types/react-dom 18.3.7 (satisfies ^18.3.1)
+    typescript 5.7.3 does NOT satisfy ~5.6.3 (needs 5.6.x)
+    @tauri-apps/cli absent everywhere.
+
+  ai-control-center has React 19 / Vite 8 / TS 6 - INCOMPATIBLE major versions.
+
+Reuse safety: Copying node_modules across projects is generally unsafe
+(npm links, platform binaries, nested deps). universaltransferbridge's tree
+is the closest match and could serve as a reference or offline seed, but
+@tauri-apps/cli and typescript@~5.6.3 would still need the registry.
+No copying/linking was performed (read-only).
+
+--------------------------------------------------------------------------------
+8. NPM-SPECIFIC CONNECTIVITY TEST
+--------------------------------------------------------------------------------
+Command: npm.cmd view react version --fetch-retries=0 --fetch-timeout=15000
+Exit code: 0
+Output: 19.3.1
+
+npm successfully queried the registry and returned react's latest version.
+
+--------------------------------------------------------------------------------
+9. FINAL DIAGNOSIS
+--------------------------------------------------------------------------------
+Confirmed findings:
+  1. DNS resolution:        WORKS (A + AAAA records returned, exit 0)
+  2. TCP 443 connectivity:  WORKS (TcpTestSucceeded=True to 104.16.10.34)
+  3. Independent HTTPS:     WORKS (curl.exe -> HTTP/1.1 200 OK, TLS fine)
+  4. npm registry access:   WORKS NOW (npm view react version -> 19.3.1)
+  5. Proxy configuration:   NONE (no env vars, no npm proxy settings)
+  6. Local cache:           PRESENT, ~2.17 GB, contains several needed pkgs
+  7. Nearby node_modules:   universaltransferbridge has near-complete
+                            compatible frontend deps; @tauri-apps/cli and
+                            typescript@~5.6.3 still missing everywhere.
+
+Most likely cause of the PREVIOUS EACCES failures:
+  The failures were almost certainly TRANSIENT or ENVIRONMENT-SPECIFIC:
+  - Possibly a temporary network outage, VPN/DNS hiccup, or Cloudflare
+    rate-limiting/blocking at that moment.
+  - Or they occurred inside a different execution context (e.g., a sandboxed
+    Devin/CI environment) with restricted filesystem/network permissions,
+    where EACCES would be an EPERM-style sandbox denial rather than a
+    network failure.
+  - EACCES during npm downloads is also a known symptom on Windows when the
+    cache directory or a temp file is locked by another process (antivirus,
+    another npm instance), or when running under a restricted token.
+  There is NO evidence of a persistent DNS, TCP, TLS, firewall, or proxy
+  problem on this machine RIGHT NOW - every layer of the stack works.
+
+Smallest safe corrective action:
+  Simply retry `npm install` in the project directory. If EACCES recurs,
+  check which file/path npm reports and whether another process holds a lock
+  on %LocalAppData%\npm-cache or the project directory. Consider running
+  `npm install --prefer-offline` to leverage the 2.17 GB existing cache.
+
+Recommended next action:
+  1. Re-run: cd C:\Users\sid\Desktop\opt\dev\cryptus\cryptomyner
+             npm install --prefer-offline
+  2. If EACCES reappears, capture the FULL error including the file path,
+     then check for processes locking npm-cache (e.g. antivirus, second
+     npm process, OneDrive sync on Desktop).
+  3. @tauri-apps/cli has no local copy anywhere - it will require a live
+     registry fetch regardless.
+================================================================================
+END OF REPORT
+================================================================================
