@@ -1,3 +1,15 @@
 # Build folder and log file
 build/
 build.log
+
+# .NET build output
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Uploaded artifacts are managed via the GitHub API by the app itself;
+# local copies under input/ are tracked as repository content.
